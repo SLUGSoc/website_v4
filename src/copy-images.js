@@ -20,6 +20,18 @@ function copyContents(src, dest) {
   }
 }
 
+async function deleteFolder(path) {
+  try {
+    await fs.rmdir(path, { recursive: true, force: true });
+  } catch (err) {
+    console.error('Could not delete folder:', err);
+  }
+}
+
+// Tidy up outdated files
+deleteFolder('./public/esports')
+deleteFolder('./public/committees')
+
 // Esports
 copyContents(path.resolve('./esports'), path.resolve('./public/esports'));
 
